@@ -1,0 +1,42 @@
+{
+  "name": "dsh-multi-root-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multiple working directories for one DSH workspace: pick several folders when creating a workspace and manage them later, with the same write and command rights as the primary directory.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "operations.js",
+    "remote-definition.js",
+    "workspace-state.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node test/wiring.mjs && node test/owner.mjs && node test/policy.mjs && node test/state.mjs && node test/promote.mjs && node test/orphan.mjs && node test/operations.mjs"
+  }
+}

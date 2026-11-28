@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Multi-root workspace",
+    "description": "Attach several directories to one workspace: pick multiple folders while creating it and manage them later. Additional directories carry the same write and command rights as the primary one.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,8 @@
+# dsh-multi-root bundle patch: inserts the plugin row at the profile root.
+# Configure it by overriding this row's `config.roots` in the profile's own
+# cordis.patch.yml (later layers win).
+- insert:
+    - id: multi-root
+      name: 'dsh-multi-root-workspace'
+      config:
+        roots: []
